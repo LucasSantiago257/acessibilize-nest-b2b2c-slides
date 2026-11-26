@@ -138,8 +138,10 @@ function barWidthPct(val: number): string {
             </div>
 
             <div class="yr-drivers mono-num">
-              <span>{{ formatIntegerPT(yr.activeUsersMonthly) }} ativos</span>
+              <span>{{ Math.round(yr.activeUsersMonthly / 1000) }}k ativos</span>
+              <span>·</span>
               <span>{{ formatIntegerPT(yr.metrics.plusSubscribers) }} Plus</span>
+              <span>·</span>
               <span>{{ yr.partnerCount }} parc.</span>
             </div>
 
