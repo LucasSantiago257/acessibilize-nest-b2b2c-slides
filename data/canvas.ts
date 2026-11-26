@@ -140,9 +140,9 @@ export const IMPACT_CANVAS_BLOCKS: CanvasBlock[] = [
       'Engenharia e moderação, cloud/segurança LGPD, CAC, prospecção e conciliação B2B2C.',
     highlights: [
       'Folha projetada de engenharia e moderação (R$ 1,008 mi/ano na estrutura de 10 profissionais).',
-      'Infraestrutura cloud e banco, segurança/LGPD, aquisição de usuários, operação comercial B2B, conciliação e pesquisa com PcD (+R$ 1,140 mi/ano na meta 2029).',
+      'Infraestrutura cloud e banco, segurança/LGPD, aquisição de usuários, operação comercial B2B, conciliação e pesquisa com PcD (+R$ 842 mil/ano na referência Moderada).',
     ],
-    governanceNote: 'OPEX total projetado em 2029 (cenário agressivo): R$ 2.148.000/ano.',
+    governanceNote: 'OPEX anual de referência em 2029 (cenário Moderado): R$ 1.850.000/ano.',
   },
   {
     id: 'fontes-de-receita',

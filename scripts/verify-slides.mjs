@@ -176,14 +176,33 @@ async function main() {
           throw new Error(`Falha na interação do ActionPlan 5W2H (Slide 11): ${planText}`)
         }
 
-        // 6. Slide 14: Cenários financeiros (Conservador R$ 331.200/ano)
+        // 6. Slide 13 (Seção 12): RevenueMix em Base Moderada (R$ 511.560/mês -> R$ 6.138.720/ano)
+        await page.goto(`${BASE_URL}/#/13`, { waitUntil: 'networkidle' })
+        await page.locator('.slidev-page-13 .slidev-layout').waitFor({ state: 'visible' })
+        const revMixText = await page.locator('.slidev-page-13 .revmix-root').textContent()
+        if (!revMixText?.includes('R$ 511.560') || !revMixText?.includes('R$ 6.138.720')) {
+          throw new Error(`Falha na Base Moderada do RevenueMix (Slide 13): ${revMixText}`)
+        }
+
+        // 7. Slide 14 (Seção 13): Evolução 2027, 2028 e 2029 por cenário
         await page.goto(`${BASE_URL}/#/14`, { waitUntil: 'networkidle' })
         await page.locator('.slidev-page-14 .slidev-layout').waitFor({ state: 'visible' })
+        const modTrajText = await page.locator('.slidev-page-14 .trajectory-board').textContent()
+        if (
+          !modTrajText?.includes('2027') ||
+          !modTrajText?.includes('2028') ||
+          !modTrajText?.includes('2029') ||
+          !modTrajText?.includes('−R$ 279.600')
+        ) {
+          throw new Error(
+            `Falha na trajetória Moderada 2027-2029 (Slide 14). Texto: ${modTrajText}`,
+          )
+        }
         await page
           .locator('.slidev-page-14')
           .getByRole('tab', { name: /Conservador/ })
           .click()
-        const scenText = await page.locator('.slidev-page-14 .metrics-board').textContent()
+        const scenText = await page.locator('.slidev-page-14 .trajectory-board').textContent()
         if (!scenText?.includes('R$ 331.200')) {
           throw new Error(
             `Falha na interação do FinancialScenario Conservador (Slide 14). Texto: ${scenText}`,

@@ -260,14 +260,14 @@ Notas de apresentação (Slide 12):
 -->
 
 ---
-title: "13 · Composição da Meta de Receita 2029"
+title: "13 · Composição de Receita (Base Moderada)"
 ---
 
 <div class="slide-header">
   <div>
-    <div class="eyebrow">12 · Arquitetura de Receitas e Custos</div>
-    <h1>De onde vêm os R$ 12,324 milhões anualizados na Meta 2029?</h1>
-    <p class="slide-lead">Quatro linhas complementares de receita em um mês-modelo de 2029 nas seis capitais, reconciliadas com o OPEX anual projetado.</p>
+    <div class="eyebrow">12 · Arquitetura de Receitas e Custos (Base Moderada)</div>
+    <h1>De onde vêm os R$ 6,139 milhões anualizados na referência?</h1>
+    <p class="slide-lead">Composição mensal de R$ 511,56 mil no cenário Moderado de referência, reconciliada com o OPEX anual de R$ 1,850 milhão.</p>
   </div>
   <StatusBadge status="Hipótese financeira" />
 </div>
@@ -275,20 +275,20 @@ title: "13 · Composição da Meta de Receita 2029"
 <RevenueMix />
 
 <!--
-Notas de apresentação (Slide 13):
-- Detalhar a soma exata de R$ 1.027.000/mês: R$ 897.000 de Plus (30 mil × R$ 29,90) + R$ 60.000 de comissão integral (5.000 × R$ 12,00) + R$ 45.000 de divulgação B2B (300 × R$ 150) + R$ 25.000 de anúncios no Essencial = R$ 12.324.000/ano.
-- Explicar a reconciliação de OPEX: R$ 2.148.000/ano já inclui R$ 1.008.000 da equipe projetada de 10 pessoas mais R$ 1.140.000 das demais despesas, resultando em R$ 10.176.000/ano de resultado operacional ilustrativo (82,57%).
+Notas de apresentação (Slide 13 / Seção 12):
+- Adotamos o cenário Moderado como base realista de referência: R$ 511.560/mês (R$ 6.138.720/ano), compostos por R$ 430.560 de Plus (14.400 × R$ 29,90), R$ 36.000 de comissão integral (3.000 × R$ 12,00), R$ 30.000 de divulgação B2B (200 × R$ 150) e R$ 15.000 de anúncios no Essencial.
+- Reconciliação de OPEX na base Moderada: R$ 1.850.000/ano (já incluindo R$ 1.008.000 da equipe projetada de 10 pessoas + R$ 842.000 das demais despesas), gerando R$ 4.288.720/ano de resultado operacional ilustrativo (69,86%).
 -->
 
 ---
-title: "14 · Laboratório de Cenários Financeiros 2029"
+title: "14 · Evolução e Cenários 2027–2029"
 ---
 
 <div class="slide-header">
   <div>
-    <div class="eyebrow">13 · Viabilidade Financeira Auditável</div>
-    <h1>Laboratório de cenários 2029 e sensibilidade ao vivo</h1>
-    <p class="slide-lead">Compare Conservador, Moderado e Agressivo ou altere parâmetros para testar o ponto de equilíbrio da operação nacional.</p>
+    <div class="eyebrow">13 · Viabilidade Financeira Auditável (2027–2029)</div>
+    <h1>Evolução 2027, 2028 e 2029 por cenário e sensibilidade</h1>
+    <p class="slide-lead">Progressão financeira da validação local em Salvador (2027) à consolidação no Nordeste (2028) e escala nas seis capitais (2029).</p>
   </div>
   <StatusBadge status="Hipótese financeira" />
 </div>
@@ -296,10 +296,12 @@ title: "14 · Laboratório de Cenários Financeiros 2029"
 <FinancialScenario />
 
 <!--
-Notas de apresentação (Slide 14):
-- Convidar a banca a testar os cenários ao vivo:
-  - Com o Plus a R$ 29,90 e 100% da comissão, o cenário Conservador (80 mil ativos, 5% Plus, 1.000 indicações) já atinge superávit operacional (+R$ 331.200/ano), enquanto reduzir a conversão abaixo de 3,6% no controle deslizante demonstra onde reside o ponto de equilíbrio.
-  - No Moderado, a operação alcança +R$ 4.288.720/ano; no Agressivo (Meta 2029), +R$ 10.176.000/ano antes de tributos e taxas transacionais.
+Notas de apresentação (Slide 14 / Seção 13):
+- Mostrar a evolução realista dos 3 anos na Base Moderada de referência:
+  - 2027 (Salvador, piloto): receita anualizada de R$ 500.400 contra OPEX de R$ 780.000 (resultado −R$ 279.600, refletindo investimento inicial em produto e validação com PcD).
+  - 2028 (+ Fortaleza e Recife): salto de +362% na receita (R$ 2.313.360/ano) contra OPEX de R$ 1.380.000, atingindo superávit de +R$ 933.360/ano.
+  - 2029 (+ SP, RJ e BH, 6 capitais): crescimento de +165% na receita (R$ 6.138.720/ano) contra OPEX de R$ 1.850.000, consolidando +R$ 4.288.720/ano.
+- Alternar ao vivo para Conservador e Agressivo ou estressar a curva nos controles laterais.
 -->
 
 ---

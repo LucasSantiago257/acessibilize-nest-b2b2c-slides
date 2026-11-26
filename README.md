@@ -20,8 +20,8 @@ Apresentação web interativa desenvolvida em **Slidev + Vue 3 + TypeScript** pa
 10. **5W2H: visão de execução (2026–2029)** (`RoadmapTimeline.vue`) — Cronograma Gantt, dependências críticas e equipe projetada de 10 pessoas
 11. **5W2H: plano de ação detalhado** (`ActionPlan.vue`) — Seletor das 7 iniciativas com os 7 campos (*What, Why, Where, When, Who, How, How much*) e orçamento dimensionado em R$
 12. **Expansão geográfica: seis capitais** (`ExpansionMap.vue`) — Mapa esquemático SVG do Brasil e fases selecionáveis (`Salvador → Fortaleza/Recife → SP/RJ/BH`)
-13. **Composição da Meta 2029** (`RevenueMix.vue`) — Abertura dos R$ 1.027.000/mês (R$ 12.324.000/ano) e reconciliação auditável do OPEX de R$ 2.148.000/ano
-14. **Laboratório de cenários financeiros** (`FinancialScenario.vue`) — Controle segmentado (`Conservador`, `Moderado`, `Agressivo`) + sliders de sensibilidade ao vivo
+13. **Composição de Receita (Base Moderada)** (`RevenueMix.vue`) — Abertura de referência dos R$ 511.560/mês (R$ 6.138.720/ano) reconciliados com o OPEX Moderado de R$ 1.850.000/ano
+14. **Evolução 2027–2029 e cenários financeiros** (`FinancialScenario.vue`) — Progressão anual 2027, 2028 e 2029 com variação YoY/CAGR para `Conservador`, `Moderado (Referência)` e `Agressivo` + sensibilidade ao vivo
 15. **Fechamento: escalar sem comprometer a confiança** — Três compromissos inegociáveis e chamada final
 
 ---

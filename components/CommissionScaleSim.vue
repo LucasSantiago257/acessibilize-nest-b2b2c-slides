@@ -6,7 +6,7 @@ import {
   roundCents,
 } from '../data/businessModel'
 import {
-  OPEX_RECONCILIATION_2029,
+  OPEX_RECONCILIATION_REFERENCE,
   formatBRL,
   formatIntegerPT,
   formatPercentPT,
@@ -43,13 +43,13 @@ const annualizedCommissionRev = computed(() =>
 
 const teamPayrollCoveragePct = computed(() =>
   roundCents(
-    (annualizedCommissionRev.value / OPEX_RECONCILIATION_2029.teamAnnualCost) * 100,
+    (annualizedCommissionRev.value / OPEX_RECONCILIATION_REFERENCE.teamAnnualCost) * 100,
   ),
 )
 
 const totalOpexCoveragePct = computed(() =>
   roundCents(
-    (annualizedCommissionRev.value / OPEX_RECONCILIATION_2029.totalAnnualOpex) * 100,
+    (annualizedCommissionRev.value / OPEX_RECONCILIATION_REFERENCE.totalAnnualOpex) * 100,
   ),
 )
 
@@ -247,7 +247,7 @@ function selectVolumePreset(vol: number) {
           <strong class="cov-num mono-num">{{ formatPercentPT(teamPayrollCoveragePct, 1) }}</strong>
         </div>
         <div class="cov-box">
-          <span class="cov-label">Cobertura do OPEX total 2029 (R$ 2,148 mi/ano)</span>
+          <span class="cov-label">Cobertura do OPEX Moderado de referência (R$ 1,850 mi/ano)</span>
           <strong class="cov-num mono-num">{{ formatPercentPT(totalOpexCoveragePct, 1) }}</strong>
         </div>
       </div>

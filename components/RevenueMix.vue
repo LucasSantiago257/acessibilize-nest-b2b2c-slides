@@ -1,18 +1,19 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import {
-  OPEX_RECONCILIATION_2029,
+  OPEX_RECONCILIATION_REFERENCE,
   SCENARIOS_2029,
   computeScenarioMetrics,
   formatBRL,
   formatPercentPT,
-  getAggressiveRevenueStreams,
+  getScenarioRevenueStreams,
   type RevenueStreamItem,
 } from '../data/finance'
 import StatusBadge from './StatusBadge.vue'
 
-const streams = getAggressiveRevenueStreams()
-const aggressiveMetrics = computeScenarioMetrics(SCENARIOS_2029.agressivo)
+// Cenário Moderado adotado como Base de Referência
+const streams = getScenarioRevenueStreams('moderado')
+const moderateMetrics = computeScenarioMetrics(SCENARIOS_2029.moderado)
 
 const selectedStreamId = ref<RevenueStreamItem['id']>('plus')
 const activeStream = computed(
@@ -22,20 +23,20 @@ const activeStream = computed(
 
 <template>
   <div class="revmix-root">
-    <!-- Composição das 4 fontes de receita em barras horizontais proporcionais -->
+    <!-- Composição das 4 fontes de receita no Cenário Moderado (Base de Referência) -->
     <div class="mix-panel ed-panel">
       <div class="mix-header">
         <div>
-          <span class="mix-kicker">Mês-Modelo 2029 Multiplicado por 12 · 6 Capitais</span>
+          <span class="mix-kicker">Base de Referência (Cenário Moderado · 2029) · 6 Capitais</span>
           <h3 class="mix-title">
-            Composição de {{ formatBRL(aggressiveMetrics.monthlyTotalRevenue) }}/mês →
-            <span class="mono-num">{{ formatBRL(aggressiveMetrics.annualizedRevenue) }}/ano</span>
+            Composição de {{ formatBRL(moderateMetrics.monthlyTotalRevenue) }}/mês →
+            <span class="mono-num">{{ formatBRL(moderateMetrics.annualizedRevenue) }}/ano</span>
           </h3>
         </div>
-        <StatusBadge status="Meta 2029" />
+        <StatusBadge status="Hipótese financeira" />
       </div>
 
-      <div class="bars-list" role="tablist" aria-label="Fontes de receita da Meta 2029">
+      <div class="bars-list" role="tablist" aria-label="Fontes de receita da Base Moderada 2029">
         <button
           v-for="item in streams"
           :key="item.id"
@@ -80,43 +81,45 @@ const activeStream = computed(
     <!-- Coluna direita: Reconciliação auditável de OPEX e Resultado Operacional Ilustrativo -->
     <div class="opex-panel ed-panel">
       <div class="opex-top">
-        <span class="mix-kicker">Reconciliação de Gastos e Margem</span>
-        <h3 class="mix-title">De R$ 12,324 mi à margem operacional ilustrativa</h3>
+        <span class="mix-kicker">Reconciliação de Gastos · Base Moderada</span>
+        <h3 class="mix-title">De R$ 6,139 mi à margem operacional de referência</h3>
       </div>
 
       <div class="waterfall-cards">
         <div class="wf-row is-rev">
           <div>
-            <span class="wf-label">(+) Receita bruta anualizada (Meta 2029)</span>
+            <span class="wf-label">(+) Receita bruta anualizada (Base Moderada)</span>
             <span class="wf-sub mono-num"
-              >{{ formatBRL(aggressiveMetrics.monthlyTotalRevenue) }}/mês × 12 meses</span
+              >{{ formatBRL(moderateMetrics.monthlyTotalRevenue) }}/mês × 12 meses</span
             >
           </div>
           <strong class="wf-num mono-num">{{
-            formatBRL(aggressiveMetrics.annualizedRevenue)
+            formatBRL(moderateMetrics.annualizedRevenue)
           }}</strong>
         </div>
 
         <div class="wf-row is-opex">
           <div>
-            <span class="wf-label">(−) Despesas operacionais anuais (OPEX total)</span>
+            <span class="wf-label">(−) Despesas operacionais anuais (OPEX Moderado)</span>
             <span class="wf-sub">Sem dupla contagem da folha de equipe</span>
           </div>
           <strong class="wf-num mono-num">−{{
-            formatBRL(OPEX_RECONCILIATION_2029.totalAnnualOpex)
+            formatBRL(OPEX_RECONCILIATION_REFERENCE.totalAnnualOpex)
           }}</strong>
         </div>
 
         <div class="opex-breakdown">
           <div class="opex-subline">
             <span>• Equipe projetada (10 pessoas: 6 eng. + 4 mod.)</span>
-            <span class="mono-num">{{ formatBRL(OPEX_RECONCILIATION_2029.teamAnnualCost) }}/ano</span>
+            <span class="mono-num"
+              >{{ formatBRL(OPEX_RECONCILIATION_REFERENCE.teamAnnualCost) }}/ano</span
+            >
           </div>
           <div class="opex-subline">
             <span>• Cloud, CAC/marketing, B2B, suporte, LGPD e contingências</span>
-            <span class="mono-num">{{
-              formatBRL(OPEX_RECONCILIATION_2029.otherAnnualCosts)
-            }}/ano</span>
+            <span class="mono-num"
+              >{{ formatBRL(OPEX_RECONCILIATION_REFERENCE.otherAnnualCosts) }}/ano</span
+            >
           </div>
         </div>
 
@@ -124,22 +127,22 @@ const activeStream = computed(
           <div>
             <span class="wf-label">(=) Resultado operacional ilustrativo</span>
             <span class="wf-sub">
-              Margem operacional ilustrativa:
+              Margem operacional de referência:
               <strong class="mono-num"
-                >{{ formatPercentPT(aggressiveMetrics.operatingMarginPct, 2) }}</strong
+                >{{ formatPercentPT(moderateMetrics.operatingMarginPct, 2) }}</strong
               >
             </span>
           </div>
           <strong class="wf-num mono-num">{{
-            formatBRL(aggressiveMetrics.annualOperatingResult)
+            formatBRL(moderateMetrics.annualOperatingResult)
           }}</strong>
         </div>
       </div>
 
       <div class="audit-warning">
         <strong>Integridade contábil:</strong> o valor integral das vendas nos parceiros (GMV) e o
-        desconto dos clientes não entram na receita. Não equivale a lucro líquido contábil (antes de
-        tributos e custos transacionais).
+        desconto dos clientes não entram na receita. No teto Agressivo, a receita anualizada atinge
+        R$ 12,324 mi (resultado de R$ 10,176 mi/ano).
       </div>
     </div>
   </div>

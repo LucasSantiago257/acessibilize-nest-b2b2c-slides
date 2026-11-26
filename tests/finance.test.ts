@@ -7,9 +7,12 @@ import {
 import { IMPACT_CANVAS_BLOCKS } from '../data/canvas'
 import {
   OPEX_RECONCILIATION_2029,
+  OPEX_RECONCILIATION_REFERENCE,
   SCENARIOS_2029,
   computeScenarioMetrics,
+  computeYearlyTrajectory,
   getAggressiveRevenueStreams,
+  getScenarioRevenueStreams,
 } from '../data/finance'
 import { ACTION_PLAN_5W2H, EXPANSION_CITIES } from '../data/roadmap'
 import { SWOT_CROSS_STRATEGIES, SWOT_QUADRANTS } from '../data/swot'
@@ -83,7 +86,26 @@ describe('Consistência matemática e regras de negócio — Acessibilize UC NES
     expect(monthlySum).toBe(1_027_000)
   })
 
-  it('reconcilia OPEX sem dupla contagem da folha de R$ 1.008.000', () => {
+  it('reconcilia OPEX na base Moderada (R$ 1.850.000) e no teto Agressivo (R$ 2.148.000) e valida trajetória 2027-2029', () => {
+    expect(
+      OPEX_RECONCILIATION_REFERENCE.teamAnnualCost +
+        OPEX_RECONCILIATION_REFERENCE.otherAnnualCosts,
+    ).toBe(OPEX_RECONCILIATION_REFERENCE.totalAnnualOpex)
+    expect(OPEX_RECONCILIATION_REFERENCE.totalAnnualOpex).toBe(
+      SCENARIOS_2029.moderado.annualOpex,
+    )
+
+    const modStreams = getScenarioRevenueStreams('moderado')
+    expect(modStreams.reduce((s, i) => s + i.monthlyAmount, 0)).toBe(511_560)
+
+    const trajMod = computeYearlyTrajectory('moderado')
+    expect(trajMod.map((t) => t.year)).toEqual([2027, 2028, 2029])
+    expect(trajMod[0].metrics.annualOperatingResult).toBe(-279_600)
+    expect(trajMod[1].metrics.annualOperatingResult).toBe(933_360)
+    expect(trajMod[2].metrics.annualOperatingResult).toBe(4_288_720)
+    expect(trajMod[1].revenueGrowthYoYPct).toBeGreaterThan(300)
+    expect(trajMod[2].revenueGrowthYoYPct).toBeGreaterThan(150)
+
     expect(
       OPEX_RECONCILIATION_2029.teamAnnualCost + OPEX_RECONCILIATION_2029.otherAnnualCosts,
     ).toBe(OPEX_RECONCILIATION_2029.totalAnnualOpex)
