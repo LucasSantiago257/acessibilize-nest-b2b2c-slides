@@ -1,0 +1,290 @@
+@import '@fontsource/manrope/400.css';
+@import '@fontsource/manrope/500.css';
+@import '@fontsource/manrope/600.css';
+@import '@fontsource/manrope/700.css';
+@import '@fontsource/manrope/800.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+
+:root {
+  --bg-ivory: #f7f7f2;
+  --bg-surface: #ffffff;
+  --bg-subtle: #efefea;
+  --bg-petrol: #102d28;
+  --bg-petrol-elevated: #163b34;
+
+  --ink-primary: #15322c;
+  --ink-secondary: #586e65;
+  --ink-muted: #6e827a;
+  --ink-on-dark: #f7f7f2;
+  --ink-on-dark-muted: #b8ccc4;
+
+  --accent-green: #2e8062;
+  --accent-green-strong: #1f5e47;
+  --accent-green-tint: #e3f0ea;
+  --accent-ochre: #c68d4f;
+  --accent-ochre-strong: #7a4f1d;
+  --accent-ochre-tint: #f5ede2;
+  --danger-ink: #8b2e24;
+  --danger-tint: #f6e7e5;
+  --danger-border: #dfbab5;
+
+  --border-line: #cfd9d2;
+  --border-strong: #9fb2a7;
+  --border-on-dark: #284f47;
+
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --slidev-theme-primary: #2e8062;
+}
+
+html,
+body,
+#app,
+#slideshow {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.slidev-layout {
+  background-color: var(--bg-ivory) !important;
+  background-image: none !important;
+  color: var(--ink-primary) !important;
+  font-family: var(--font-sans) !important;
+  padding: 40px 58px 46px 58px !important;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.slidev-layout.editorial-dark {
+  background-color: var(--bg-petrol) !important;
+  color: var(--ink-on-dark) !important;
+}
+
+.slidev-layout h1,
+.slidev-layout h2,
+.slidev-layout h3,
+.slidev-layout p,
+.slidev-layout ul,
+.slidev-layout li {
+  font-family: var(--font-sans);
+}
+
+.slidev-layout h1 {
+  font-size: 38px !important;
+  line-height: 1.12 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.024em !important;
+  color: var(--ink-primary);
+  margin: 0 0 6px 0 !important;
+}
+
+.slidev-layout.editorial-dark h1 {
+  color: var(--ink-on-dark) !important;
+}
+
+.slide-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border-line);
+  flex-shrink: 0;
+}
+
+.editorial-dark .slide-header {
+  border-bottom-color: var(--border-on-dark);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent-green);
+  margin-bottom: 5px;
+}
+
+.editorial-dark .eyebrow {
+  color: #8fd4b8;
+}
+
+.slidev-layout h1 + p {
+  opacity: 1 !important;
+  margin-bottom: 0 !important;
+}
+
+.slide-lead {
+  font-size: 18px !important;
+  line-height: 1.38 !important;
+  color: #485e55 !important;
+  opacity: 1 !important;
+  margin: 0 !important;
+  max-width: 980px;
+}
+
+.editorial-dark .slide-lead {
+  color: var(--ink-on-dark-muted) !important;
+  opacity: 1 !important;
+}
+
+.mono-num {
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rótulos obrigatórios de estágio/integridade */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 3px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.status-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-badge.is-implemented {
+  background-color: var(--accent-green-tint);
+  color: var(--accent-green-strong);
+  border-color: #b4d4c6;
+}
+.status-badge.is-implemented::before {
+  background-color: var(--accent-green);
+}
+
+.status-badge.is-pilot {
+  background-color: var(--accent-ochre-tint);
+  color: var(--accent-ochre-strong);
+  border-color: #dfc39e;
+}
+.status-badge.is-pilot::before {
+  background-color: var(--accent-ochre);
+}
+
+.status-badge.is-meta {
+  background-color: #e6ece9;
+  color: var(--ink-primary);
+  border-color: #b7c5be;
+}
+.status-badge.is-meta::before {
+  background-color: var(--ink-primary);
+}
+
+.status-badge.is-hypothesis {
+  background-color: #f4ebe0;
+  color: #73481a;
+  border-color: #d9bfa0;
+}
+.status-badge.is-hypothesis::before {
+  background-color: #b57a3b;
+}
+
+.editorial-dark .status-badge.is-implemented {
+  background-color: #19473b;
+  color: #bce8d6;
+  border-color: #2f6c5b;
+}
+.editorial-dark .status-badge.is-pilot {
+  background-color: #3a3322;
+  color: #f1CFA5;
+  border-color: #6b5635;
+}
+
+/* Superfícies editoriais sem sombras artificiais nem degradês */
+.ed-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: 4px;
+}
+
+.ed-panel-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-line);
+  border-radius: 4px;
+}
+
+/* Estados acessíveis de foco visível */
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible,
+a:focus-visible {
+  outline: 2.5px solid var(--accent-green) !important;
+  outline-offset: 2px !important;
+}
+
+.editorial-dark button:focus-visible,
+.editorial-dark a:focus-visible {
+  outline-color: #8fd4b8 !important;
+}
+
+/* Controles range limpos e acessíveis */
+input[type='range'].ed-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: #d8e1dc;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+input[type='range'].ed-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px var(--accent-green-strong);
+}
+
+input[type='range'].ed-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  border: 2px solid #ffffff;
+}
+
+/* Oculta completamente o diálogo GoTo do Slidev quando fechado (-top-20) */
+#slidev-goto-dialog.-top-20 {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Respeito integral a prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

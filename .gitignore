@@ -1,0 +1,7 @@
+node_modules/
+.slidev/
+.vite/
+dist/
+.gh-pages-dist/
+*.log
+screenshots-check/
